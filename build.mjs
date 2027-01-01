@@ -107,7 +107,7 @@ const CSS=fs.readFileSync('src/style.css','utf8');
 const page=(title,active,inner,root='')=>`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="${root}style.css"></head><body>
 <header class="top"><div class="wrap nav"><a class="brand" href="${root}index.html">工控周报</a><nav>
 ${NAV.map(n=>`<a href="${root}${n.href}"${active===n.id?' class="on"':''}>${n.label}</a>`).join('')}</nav></div></header>
-<main class="wrap">${inner}</main><footer class="wrap foot">每周更新（上海时间）约周一 10:00 · 内容由浩存整理</footer></body></html>`;
+<main class="wrap">${inner}</main><footer class="wrap foot">每周更新（上海时间）约周六 12:00 · 内容由浩存整理</footer></body></html>`;
 const card=(p,withDate=false)=>`<a class="card" href="${p.root||''}p/${p.slug}.html"><div class="meta"><span class="tag ${p.type}">${TYPE[p.type]||p.type}</span><span class="when">${withDate?fmtMD(p.date)+' ':''}${p.time}</span></div><h3>${esc(p.headline)}</h3><p>${esc(p.summary)}</p><div class="cf"><span>${p.items} 条</span><span class="read">阅读 →</span></div></a>`;
 function grouped(list){const g={};for(const p of list)(g[p.date]??=[]).push(p);
   return Object.keys(g).sort().reverse().map(d=>`<section class="day"><h2 class="dh">${fmtDate(d)}</h2><div class="grid">${g[d].map(p=>card(p,false)).join('')}</div></section>`).join('');}
@@ -188,7 +188,7 @@ function assertSite(){
     if(!home.includes('最新周报')) throw new Error('首页缺少最新周报');
     if(!home.includes(esc(posts[1].headline))) throw new Error('最新周报未保留往期');
   }
-  if(!home.includes('每周更新（上海时间）约周一 10:00 · 内容由浩存整理')) throw new Error('页脚文案变了');
+  if(!home.includes('每周更新（上海时间）约周六 12:00 · 内容由浩存整理')) throw new Error('页脚文案变了');
   for(const old of ['eu.html','jpkr.html']){
     const pageHtml=html(old);
     if(!pageHtml.includes('url=intl.html')) throw new Error(old+' 未跳转到 intl.html');
